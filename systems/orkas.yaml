@@ -1,0 +1,197 @@
+# Orkas, as counterparts.ai/directory/orkas/ shows it.
+
+# Drafted from issue "Add Orkas under Work & project memory" (opened 2026-11-29 by
+# BlueSkyID666, on behalf of the Orkas team), against release v2026.11.26 of
+# Orkas-AI/Orkas. Graded from the code: memory lives in src/main/features/memory.ts and
+# memory-writes.ts, and the AI's save tool in src/core-agent/src/tools/memory-tool.ts.
+# The website says Orkas "saves key preferences and facts from your chats". The code
+# agrees, but the saving is done by the AI through a tool, by a stated rule. Nothing
+# merges, fades or drops entries in the background: memory-writes.ts says an older
+# automatic maintenance pass was retired. The idle-time "reflection" pass (on unless
+# you turn it off) rewrites each agent's self-assessment, methods and learned skills.
+# It does not touch saved memory entries. Graded that way here. Not read: the
+# cloud-sync and shared-Project code.
+
+slug: orkas
+name: Orkas
+tagline: >-
+  A desktop app of AI agents whose Projects keep a short list of facts that every later task starts from.
+category: work
+alsoIn:
+  - user
+maker: Orkas (Orkas-AI)
+links:
+  website: https://orkas.ai
+  repos:
+    - Orkas-AI/Orkas
+  packages: []
+# The desktop client, memory included, is MIT. The official build adds hosted services
+# (managed models, sync, shared Projects) that need an Orkas account.
+openness: open
+
+summary: >-
+  Orkas is a desktop app for macOS and Windows where a main AI, the Commander, works with specialist agents. While you chat, the AI can save short facts with a memory tool, following a stated rule: keep stable facts that will change later decisions, and skip task status. It keeps four kinds of store: a profile of you, facts shared across everything, notes for each Project, and notes for each agent. Every entry in scope goes into the AI's instructions on every turn, with no search step. You can read, edit, import or delete entries in the app. Each store holds at most 16 short entries. When a store is full, nothing new is saved until old entries are merged or removed.
+forWho: >-
+  People who run repeated work (reports, content, store operations, coding) through a team of AI agents and want each Project to start from the same background. It suits those who want that memory kept on their own machine.
+remembers: >-
+  Short facts: your role, preferences and working style; decisions and conventions for each Project; facts that hold across Projects; and each agent's own notes. Separately, each agent keeps a self-assessment and a list of working methods.
+doesnt:
+  - >-
+    Nothing fades and nothing is searched. Every saved entry in scope is loaded into each turn, and a store keeps at most 16 short entries (1,500 to 2,500 characters). A full store refuses new facts until the AI or you merge or remove old ones.
+  - >-
+    Replacing an entry overwrites it, and the old wording is not kept. Only exact repeats are caught on their own. A fact that contradicts an older one is noticed only if the AI sees it while editing.
+  - >-
+    Being used doesn't make an entry stronger. Entries aren't linked to each other, and there is no weighting by feeling.
+  - >-
+    Only the Commander writes Project memory and the shared stores. Specialist agents can read Project memory and write only their own notes. External coding agents get a read-only copy of Project memory unless they support writing it.
+  - >-
+    Memory goes to whichever model runs the task: your own provider, or Orkas's managed models on their credits. In a shared Project, its memory is shared with every member. The docs say cloud sync, a paid feature, carries Projects and agents to other devices.
+  - >-
+    The background reflection is on unless you turn it off. It makes model calls for each agent with new activity, on your model or credits. It refines agents' self-assessment and skills, not your saved memory.
+standout:
+  - >-
+    Memory is kept in separate stores: you, shared facts, each Project and each agent. The app decides which agent or Project a write goes to, so an AI can't write into another's store.
+  - >-
+    Plain markdown files on your machine, small enough to read in full, with import and export in the app.
+  - >-
+    A small store that refuses to grow instead of silently dropping old entries. The AI is told to merge or remove obsolete ones, in one checked batch, before adding more.
+  - >-
+    In a shared Project, members share one Project memory along with its rules, files and to-dos.
+
+facts:
+  lives: Your machine (cloud sync and shared Projects optional)
+  local: true
+  keys: >-
+    An Orkas account for its managed models (free credits to start), or your own model provider's key or login
+  worksWith:
+    - Orkas desktop app (macOS, Windows; Linux from source)
+    - Claude Code, Codex, OpenCode and other CLI agents run inside Orkas
+  license: MIT
+  price: >-
+    Free app; managed models use credits; paid plans (Lite, Pro, Max) add credits, sync, storage and sharing, but the sources don't give their prices
+  tags:
+    runs:
+      - local
+      - cloud
+    needs:
+      - account
+      - model-key
+    works:
+      - Orkas
+      - Claude Code
+      - Codex
+      - OpenCode
+
+hood:
+  writes: >-
+    The Commander saves, replaces or removes entries with a memory tool, by a stated rule. Each specialist agent writes its own notes. You can add, edit, import and export entries in Account settings > Data > Memory and in a Project's Memory tab. A filter blocks a few prompt-injection patterns.
+  stores: >-
+    Markdown files on your machine, with entries split by a § sign: a user profile (USER.md), shared facts (MEMORY.md), and one MEMORY.md for each Project and each agent. Each holds at most 16 entries.
+  finds: >-
+    No search. Every entry in scope is placed in the AI's instructions on every turn. The Library (documents) and past chats have their own search tools.
+  cost: >-
+    Saving adds no extra AI calls; the AI you are talking to calls the tool. The background reflection makes a few model calls for each agent with new activity, up to five agents per run, about every 14 hours.
+
+mechanisms:
+  salience:
+    status: partial
+    depth: 2
+    note: >-
+      The AI is given one rule for what to save: stable facts that change future decisions. It is told to skip task status and one-off fixes. There's no importance score.
+    source: https://github.com/Orkas-AI/Orkas/blob/v2026.11.26/src/core-agent/src/tools/memory-tool.ts
+
+  emotional:
+    status: none
+    note: No emotional weighting. Nothing in the memory code reads or records feeling.
+
+  decay:
+    status: none
+    note: >-
+      Nothing fades. Entries stay until the AI or you remove them, and a full store refuses new ones instead of dropping old ones.
+
+  interference:
+    status: partial
+    depth: 1
+    note: >-
+      Exact repeats are dropped and the newest copy is kept. Near-copies and conflicts are left to the AI's judgement as it edits, under its rule to update facts instead of duplicating.
+    source: https://github.com/Orkas-AI/Orkas/blob/v2026.11.26/src/main/features/memory.ts
+
+  retrieval:
+    status: none
+    note: >-
+      Being used doesn't strengthen an entry. Every entry in scope is shown on every turn, and nothing counts which ones were used.
+
+  association:
+    status: none
+    note: >-
+      Entries are grouped by store (you, shared, Project, agent) but aren't linked to each other.
+
+  prospective:
+    status: partial
+    depth: 1
+    note: >-
+      Automations run a task at a set time, and an optional Auto setting works through to-dos. Saved memory doesn't come back at a moment of its own; it's simply there on every turn.
+    source: https://orkas.ai/docs/?source=gh_counterparts#projects
+
+  consolidation:
+    status: partial
+    depth: 2
+    note: >-
+      When idle, a reflection pass reads each agent's recent activity. It rewrites that agent's self-assessment and methods, and its learned skills. Saved memory entries aren't reworked; the AI merges them during a chat only when a store is full.
+    source: https://github.com/Orkas-AI/Orkas/blob/v2026.11.26/src/main/features/reflection-orchestrator.ts
+
+  reconsolidation:
+    status: partial
+    depth: 1
+    note: >-
+      The AI or you can replace an entry when it's wrong, but the new text overwrites the old. What it used to say isn't kept.
+    source: https://github.com/Orkas-AI/Orkas/blob/v2026.11.26/src/main/features/memory.ts
+
+  episodic-semantic:
+    status: partial
+    depth: 2
+    note: >-
+      The reflection pass is told to turn recurring patterns in an agent's work into new skills and working methods. It writes lessons about the agent's own work, not general facts about the Project or you.
+    source: https://github.com/Orkas-AI/Orkas/blob/v2026.11.26/src/core-agent/src/evolution/metacognition.ts
+
+  schema:
+    status: partial
+    depth: 1
+    note: >-
+      A user profile store (role, preferences, style, tools) and a store for each Project are loaded on every turn. They are loose short entries, and new facts aren't weighed against them.
+    source: https://github.com/Orkas-AI/Orkas/blob/v2026.11.26/src/main/features/memory.ts
+
+flow:
+  steps:
+    - label: You give a task
+      detail: In a Project or on its own, to the Commander or a specialist.
+    - label: Memory loads
+      detail: Your profile, shared facts, the Project's notes and the agent's notes join every turn.
+    - label: The AI saves
+      detail: Stable facts and decisions are added or updated with the memory tool.
+    - label: You review
+      detail: Read, edit, import or delete entries in Settings or the Project's Memory tab.
+  loop:
+    to: 0
+    label: next task
+
+checked: 2026-11-29
+sources:
+  - label: Orkas website
+    url: https://orkas.ai/?source=gh_counterparts
+  - label: User guide (Projects, Automation, Agents, Cloud sync)
+    url: https://orkas.ai/docs/?source=gh_counterparts#projects
+  - label: Orkas on GitHub
+    url: https://github.com/Orkas-AI/Orkas
+  - label: Memory stores (memory.ts)
+    url: https://github.com/Orkas-AI/Orkas/blob/v2026.11.26/src/main/features/memory.ts
+  - label: Memory writes (memory-writes.ts)
+    url: https://github.com/Orkas-AI/Orkas/blob/v2026.11.26/src/main/features/memory-writes.ts
+  - label: Memory tool and its saving rule
+    url: https://github.com/Orkas-AI/Orkas/blob/v2026.11.26/src/core-agent/src/tools/memory-tool.ts
+  - label: Background reflection
+    url: https://github.com/Orkas-AI/Orkas/blob/v2026.11.26/src/main/features/reflection-orchestrator.ts
+  - label: Reflection prompt
+    url: https://github.com/Orkas-AI/Orkas/blob/v2026.11.26/src/core-agent/src/evolution/metacognition.ts
+  - label: License
+    url: https://github.com/Orkas-AI/Orkas/blob/v2026.11.26/LICENSE
