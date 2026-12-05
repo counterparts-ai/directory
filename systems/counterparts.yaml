@@ -63,8 +63,8 @@ remembers: >-
 doesnt:
   - >-
     The local install connects Claude Code on a Mac, Linux or Windows (Windows is new, through
-    npm: tell us how it goes), and Claude Desktop's chat on macOS. A hosted version for claude.ai is in beta, with limited spots (setup steps and the
-    waiting list at counterparts.ai/claude-ai/); the grades and details here are for the local
+    npm: tell us how it goes), and Claude Desktop's chat on macOS. A hosted version for claude.ai is in beta (sign-up and setup steps at
+    counterparts.ai/claude-ai/); the grades and details here are for the local
     install. On the hosted version the day's first claude.ai chat runs the night, then answers
     in the same reply.
   - It's for one person and one AI, not a team.
@@ -81,7 +81,7 @@ facts:
   worksWith:
     - Claude Code
     - Claude Desktop (macOS, local install)
-    - claude.ai (hosted beta, limited spots)
+    - claude.ai (hosted beta)
   license: BSL 1.1, free to use (MIT through 0.3.x; each version Apache 2.0 after four years)
   price: Free to run yourself
   tags:
@@ -266,7 +266,7 @@ sources:
     url: https://github.com/mlapeter/counterparts/blob/v0.3.42/docs/QUICKSTART.md
   - label: Quickstart, On Windows (v0.3.52)
     url: https://github.com/mlapeter/counterparts/blob/v0.3.52/docs/QUICKSTART.md#on-windows
-  - label: "Hosted beta: setup steps and waiting list"
+  - label: "Hosted beta: sign-up and setup steps"
     url: https://counterparts.ai/claude-ai/
   - label: Manual, Nights and dreams (v0.3.54)
     url: https://github.com/mlapeter/counterparts/blob/v0.3.54/docs/manual.md#nights-and-dreams
