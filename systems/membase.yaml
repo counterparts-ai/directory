@@ -208,6 +208,9 @@ flow:
     label: new material
 
 checked: 2026-12-06
+confirmed:
+  by: parasyte-x
+  on: 2026-12-09
 sources:
   - label: Membase on GitHub
     url: https://github.com/membaseai/membase
