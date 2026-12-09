@@ -2,11 +2,11 @@
 
 # Two editions. The hosted app (app.membase.com) learns from the sources of each
 # Memory in runs and is what the docs at docs.membase.com describe. The local
-# engine (pip install 'unibaseio-membase[local]') keeps conversations as
+# engine (pip install 'membase-ai[local]') keeps conversations as
 # episodes in SQLite and FAISS on your machine and answers the same API; the
 # benchmark report covers that engine, and the docs say the hosted service
 # doesn't run it today. The SDKs, CLI and MCP server are MIT; the engine
-# (unibaseio-membase-core) ships as a compiled package.
+# (membase-core) ships as a compiled package.
 
 slug: membase
 name: Membase
@@ -21,12 +21,12 @@ maker: Membase
 links:
   website: https://membase.com
   repos:
-    - unibaseio/membase
+    - membaseai/membase
   packages:
     - registry: pypi
-      name: unibaseio-membase
+      name: membase-ai
     - registry: npm
-      name: "@unibaseio/membase"
+      name: "@membaseai/membase"
 openness: partly
 
 summary: >-
@@ -92,8 +92,8 @@ facts:
     - Dify
   license: MIT for the SDKs, CLI and MCP server; the memory engine is a compiled package
   price: >-
-    Free plan (1 GB, 50 assistant chat turns); Standard $9 and Pro $19 a month for more storage and
-    no chat cap. Local: free, with your own model key.
+    Free plan (200 MB, 50 AI credits to start); Standard $19 a month (10 GB, 500 AI credits a month);
+    Pro $69 a month (100 GB, 1,500 AI credits a month). Local: free, with your own model key.
   tags:
     runs:
       - cloud
@@ -207,10 +207,10 @@ flow:
     to: 0
     label: new material
 
-checked: 2026-11-20
+checked: 2026-12-06
 sources:
   - label: Membase on GitHub
-    url: https://github.com/unibaseio/membase
+    url: https://github.com/membaseai/membase
   - label: How Membase works
     url: https://docs.membase.com/build/concepts/how-membase-works/
   - label: The Memory page
@@ -220,7 +220,7 @@ sources:
   - label: AI Setup
     url: https://docs.membase.com/use/account-and-models/ai-setup/
   - label: Local engine
-    url: https://github.com/unibaseio/membase/blob/main/docs/reference.md
+    url: https://github.com/membaseai/membase/blob/main/docs/reference.md
   - label: Benchmarks
     url: https://docs.membase.com/evaluation/benchmarks/
   - label: Research
