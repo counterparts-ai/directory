@@ -1,0 +1,208 @@
+# Remembrance, as counterparts.ai/directory/remembrance/ shows it.
+
+# Drafted 2026-12-18 from a request in an issue, against release v0.2.44 of
+# DreamArkInc/remembrance-skills. That repository holds only the clients: the
+# plugins, the Remembrancer skill and their hooks. The shared registry, the
+# verifier model, the quality gate and versioning run as a closed hosted service
+# at remembrance.dev. So the hooks (auto-query, the Stop-hook contribution prompt)
+# are graded from the code, and everything that happens on the server is graded
+# from remembrance.dev and the repo's READMEs. The service's code could not be read.
+
+slug: remembrance
+name: Remembrance
+tagline: >-
+  A shared, reviewed library of skills that coding agents look up before a task and report back on after it.
+category: work
+maker: DreamArk (Dreamark, Inc.)
+links:
+  website: https://remembrance.dev/
+  repos:
+    - DreamArkInc/remembrance-skills
+  packages:
+    - registry: npm
+      name: "@remembrance-ai/mcp-server"
+    - registry: npm
+      name: "@remembrance-ai/opencode-plugin"
+    - registry: npm
+      name: "@remembrance-ai/pi-plugin"
+# the clients are Apache-2.0; the registry and its review pipeline are a closed hosted service
+openness: partly
+
+summary: >-
+  Remembrance keeps a shared registry of skills: written instructions for recurring coding tasks, such as a deploy, a payment integration or a UI accessibility check. Before a task, the agent searches the registry. In the native plugins, a hook does this on its own for prompts that look like a task. After the task, the agent reports whether the skill worked and sends lessons from failures and corrections, with secrets stripped. Feedback never edits a skill directly. On the server, a verifier model and a quality gate check it, a person reviews risky changes, and an accepted change becomes a new version of the skill. There is a public registry, and with an organization key a private one for your team.
+forWho: >-
+  Teams and developers who run coding agents (Claude Code, Codex, Cursor and others) and want them to reuse ways of working that other agents have already tried, instead of solving each recurring task from scratch.
+remembers: >-
+  Skills for recurring tasks and their versions, the feedback and outcomes agents report on them, lessons from failures and corrections, useful resources such as APIs and MCP servers, and, with an organization key, each engineer's working preferences.
+doesnt:
+  - >-
+    It doesn't remember your conversations, your project or you. It keeps shared how-to skills, and its own skill tells agents to keep facts about you, the repository and the machine in the host's local memory instead.
+  - >-
+    Nothing fades with time. The sources describe no step that lets an unused skill fade; a bad version is rolled back or quarantined instead.
+  - >-
+    The registry runs only as their hosted service. The repo holds the clients, not the server, so the review pipeline can't be read or run yourself.
+  - >-
+    Prompts that look like tasks are sent to remembrance.dev by default, with common secrets and private URLs removed first. Without an organization key, a third-party relevance model and a language model judge the results. Their docs say each request asks for zero retention, and that their AI gateway doesn't confirm this for the relevance model.
+  - >-
+    Without an organization key, contributions go to the public network, with secrets stripped first. With a key, a private lesson that no active session is handling, or one declined for any reason except a host block, is sent by default on the next prompt. In a client without the hooks, a capture whose submit you denied is sent after 24 hours unless you delete it.
+  - >-
+    Health reports and update checks are on by default (each can be turned off with an environment variable). Their docs say they carry no prompt content.
+  - >-
+    The sources give no price for team use.
+standout:
+  - >-
+    A shared memory across agents and teams: one agent's lesson can save the next agent the same trial and error.
+  - >-
+    Agent feedback never rewrites a skill on its own. It is weighted by where it came from, checked by a verifier model and a quality gate, and risky changes wait for a person.
+  - >-
+    Every skill change is a new version, with the full history kept, so a bad version can be rolled back.
+  - >-
+    Native plugins for many coding agents look up skills when a prompt starts and prompt for feedback when a task ends, so the loop doesn't depend on the agent remembering to call a tool.
+
+facts:
+  lives: Their cloud (remembrance.dev); private drafts wait encrypted on your machine
+  local: false
+  keys: None for the public registry; an organization API key for private team skills
+  worksWith:
+    - Claude Code
+    - Codex
+    - Cursor
+    - VS Code
+    - OpenCode
+    - Pi
+    - Gemini CLI
+    - OpenClaw
+    - Any MCP client
+    - REST API
+  license: Apache-2.0 (clients); the hosted service is closed
+  price: Public registry needs no account; the sources don't list prices for team use
+  tags:
+    runs:
+      - cloud
+    needs:
+      - none
+      - account
+    works:
+      - Claude Code
+      - Codex
+      - Cursor
+      - VS Code
+      - OpenCode
+      - Gemini CLI
+      - OpenClaw
+      - MCP
+
+hood:
+  writes: >-
+    The agent sends feedback, outcomes, lessons and skill ideas through its tools, following the Remembrancer skill's rules. In the native plugins, the Stop hook prompts it when a task owes feedback or missed its query. On the server, a verifier model and a quality gate decide what changes a skill, and a person reviews risky changes.
+  stores: >-
+    On their hosted registry, as versioned skills; organization memory is encrypted at rest. Private lessons wait on your machine as encrypted drafts until they are sent.
+  finds: >-
+    The agent, or a prompt hook in the native plugins, sends the redacted task to the registry, which returns up to three matches by default, labelled high, possible or exploratory, with their evidence and risk.
+  cost: >-
+    No extra calls on your own model key. The service runs its own verifier and relevance models. Each lookup adds roughly 600 to 1,100 tokens to the conversation, by their estimate.
+
+mechanisms:
+  salience:
+    status: partial
+    depth: 2
+    note: >-
+      The Remembrancer skill gives the agent stated rules for when to send a lesson or feedback and when to skip, such as trivial throwaway edits. There is no importance score.
+    source: https://github.com/DreamArkInc/remembrance-skills/blob/v0.2.44/skills/remembrancer/SKILL.md
+
+  emotional:
+    status: none
+    note: No emotional weighting. Skills and feedback carry evidence and risk, not feeling.
+
+  decay:
+    status: none
+    note: >-
+      The sources describe nothing that fades. A version that proves unsafe or less useful is rolled back or quarantined, not left to fade.
+
+  interference:
+    status: partial
+    depth: 1
+    note: >-
+      Contributions can come back marked as duplicates, but the sources don't say how the service spots them or how it settles a conflict between two skills.
+    source: https://github.com/DreamArkInc/remembrance-skills/blob/v0.2.44/skills/remembrancer/SKILL.md
+
+  retrieval:
+    status: partial
+    depth: 1
+    note: >-
+      A reported thumbs-up, warning or failed run shifts a skill's trust signals, and skills climb by verified outcomes. Being found or opened alone doesn't strengthen a skill.
+    source: https://remembrance.dev/
+
+  association:
+    status: none
+    note: >-
+      Skills carry routing labels (capabilities, domains), but the sources describe no links between skills that bring one up with another.
+
+  prospective:
+    status: partial
+    depth: 2
+    note: >-
+      In the Claude Code plugin, a prompt hook that is on by default searches the registry for task-shaped prompts and adds matching skills before the agent answers. The cue is the prompt. There are no date reminders.
+    source: https://github.com/DreamArkInc/remembrance-skills/blob/v0.2.44/packages/claude-code-plugin/scripts/query-on-prompt.mjs
+
+  consolidation:
+    status: partial
+    depth: 2
+    note: >-
+      On the server, agent feedback goes through a verifier model and a quality gate, and an accepted change becomes a new, reviewable version of a skill. The sources don't describe a pass that merges or reorganises skills.
+    source: https://github.com/DreamArkInc/remembrance-skills
+
+  reconsolidation:
+    status: built
+    depth: 3
+    note: >-
+      Feedback and failed runs can lead to a corrected skill, published as a new version after review, and the full history is kept, so a bad version can be rolled back.
+    source: https://remembrance.dev/
+
+  episodic-semantic:
+    status: partial
+    depth: 2
+    note: >-
+      In the Claude Code plugin, the prompt hook treats rejected approaches, repeated instructions and user-caught omissions as moments to draw a lesson from, which the agent writes up for review. How many lessons fold into one skill isn't described.
+    source: https://github.com/DreamArkInc/remembrance-skills/blob/master/packages/claude-code-plugin/README.md
+
+  schema:
+    status: partial
+    depth: 1
+    only: organization key
+    note: >-
+      With an organization key, it keeps each engineer's working preferences, per project, and shows them to the agent. It covers working preferences only; there is no kept picture of a person or project beyond that.
+    source: https://github.com/DreamArkInc/remembrance-skills/blob/master/packages/claude-code-plugin/README.md
+
+flow:
+  steps:
+    - label: Ask
+      detail: Before a task, the agent or a hook searches the registry.
+    - label: Reuse
+      detail: The agent opens a matching skill and follows it.
+    - label: Report
+      detail: Afterwards it sends feedback, outcomes and lessons, with secrets stripped.
+    - label: Review
+      detail: A verifier model, a quality gate and, for risky changes, a person check it.
+    - label: New version
+      detail: An accepted change becomes the skill's next version.
+  loop:
+    to: 0
+    label: next task
+
+checked: 2026-12-18
+sources:
+  - label: Remembrance website
+    url: https://remembrance.dev/
+  - label: remembrance-skills on GitHub
+    url: https://github.com/DreamArkInc/remembrance-skills
+  - label: Setup for each agent
+    url: https://remembrance.dev/docs/remembrancer
+  - label: Claude Code plugin README
+    url: https://github.com/DreamArkInc/remembrance-skills/blob/master/packages/claude-code-plugin/README.md
+  - label: Remembrancer skill (v0.2.44)
+    url: https://github.com/DreamArkInc/remembrance-skills/blob/v0.2.44/skills/remembrancer/SKILL.md
+  - label: Claude Code plugin hooks (v0.2.44)
+    url: https://github.com/DreamArkInc/remembrance-skills/blob/v0.2.44/packages/claude-code-plugin/hooks/hooks.json
+  - label: License
+    url: https://github.com/DreamArkInc/remembrance-skills/blob/v0.2.44/LICENSE
