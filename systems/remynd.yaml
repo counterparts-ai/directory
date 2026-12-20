@@ -158,6 +158,9 @@ flow:
     label: next day
 
 checked: 2026-12-20
+confirmed:
+  by: uda-eth
+  on: 2026-12-20
 sources:
   - label: ReMynd homepage (features, privacy and FAQ)
     url: https://remyndai.com
