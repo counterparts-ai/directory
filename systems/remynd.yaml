@@ -1,0 +1,163 @@
+# ReMynd, as counterparts.ai/directory/remynd/ shows it.
+
+# Drafted 2026-12-20 from directory issue "Submit: ReMynd (macOS app)", against
+# the remyndai.com homepage (marked "Last updated 17 December 2026"). ReMynd is a
+# closed desktop app: no repo or code was linked or found, so every grade comes
+# from the homepage alone, and what it doesn't describe is graded unknown. The
+# issue calls it a macOS app; the homepage also offers a Windows 11 build, and
+# says the MCP server and CLI run on both. The homepage links a security page,
+# a CLI page and a privacy policy that weren't fetched. Prices aren't on the
+# homepage. The issue says audio transcription runs on your Mac; the homepage
+# says only that text recognition runs on-device (Apple Vision).
+
+slug: remynd
+name: ReMynd
+tagline: >-
+  A desktop app that records your screen and your calls, keeps a searchable history on your computer, and lets AI agents look things up in it.
+category: user
+alsoIn:
+  - work
+maker: ReMynd
+links:
+  website: https://remyndai.com
+# a closed desktop app; no source code is public
+openness: closed
+
+summary: >-
+  ReMynd runs on your Mac or Windows PC and records the window you're working in. Text on screen is read on your device and made searchable. Calls in Zoom, Google Meet, Microsoft Teams and Slack Huddles are recorded and transcribed into the same timeline. Recordings, extracted text, the timeline and the search index are stored in your user Library by default. You search or ask with Control + Space and jump back to the frame a result came from. Once you turn it on in Settings, Claude Code, Codex, Claude Desktop and other MCP agents can look up what you worked on through a read-only command line tool or an MCP server.
+forWho: >-
+  People who want to find what they saw or heard on their computer later, and who want their AI coding agents and chat apps to know what they worked on.
+remembers: >-
+  Screen recordings of the window in focus, the text on it, call audio and transcripts, a timeline of your day, and call summaries.
+doesnt:
+  - >-
+    History is kept as it was recorded. Nothing on the homepage fades, strengthens, merges or corrects it based on use. You can set how long history is kept in the app.
+  - >-
+    It isn't local only. On every plan, call summaries send the transcript to their cloud AI when a call ends, unless you turn them off in Settings. On paid plans, extracted text and pieces of transcripts go to their cloud AI to write your "narrative". A search that reads like a question sends its words to their cloud AI. Sign-in, crash reports and usage counts also leave your computer. They say their cloud AI uses zero-retention endpoints.
+  - >-
+    It records your screen and calls once you grant permission. Private and incognito windows in supported browsers and password managers are left out by default, and you can exclude other apps or sites and pause capture.
+  - >-
+    It isn't open source. No code is public, so how memories are stored and found can't be checked beyond what the homepage says.
+  - >-
+    There is no self-serve way to close an account in the app yet. You email them, and they delete the account record within 90 days. Your local history you delete yourself.
+  - >-
+    The Mac app needs Apple silicon and macOS 15 or later; the Windows app needs Windows 11.
+standout:
+  - >-
+    It remembers work outside the AI chat: what was on screen in any app and what was said on calls, in one timeline.
+  - >-
+    Agents ask for it themselves, through a read-only command line tool (such as remynd search or remynd day) or an MCP server, and get a text record rather than a live view of your screen.
+  - >-
+    Search results jump back to the exact recorded frame they came from.
+
+facts:
+  lives: Your computer (cloud backup on paid plans)
+  local: true
+  keys: >-
+    Sign in to ReMynd; chat in its dashboard runs through your own Claude or Codex account
+  worksWith:
+    - Claude Code
+    - Codex
+    - Claude Desktop (MCP)
+    - ChatGPT desktop app (shares Codex's setup)
+    - Any MCP agent
+  license: Proprietary (closed source; the homepage names no license)
+  price: >-
+    Free to download and run, with search, call transcripts, the timeline and agent access. Paid plans (Personal and Teams, per the issue) add cloud backup and the cloud-written narrative; prices aren't on the homepage.
+  tags:
+    runs:
+      - local
+      - cloud
+    needs:
+      - account
+    works:
+      - Claude Code
+      - Codex
+      - Claude Desktop
+      - MCP
+
+hood:
+  writes: >-
+    The app records on its own: the window in focus and your calls, except what's excluded or paused. Call summaries are written by their cloud AI when a call ends.
+  stores: >-
+    Recordings, extracted text, the timeline and a search index in your user Library. Cloud backup with paid plans, or a private cloud bucket of your own.
+  finds: >-
+    Full-text search over the text read from your screen and the call transcripts, a timeline by day, and a jump to the recorded frame. Agents use the same through the CLI or MCP server.
+  cost: >-
+    Text recognition runs on your device. Call summaries (on by default), the paid narrative and question-like searches call their cloud AI. Agents you connect use their own model.
+
+mechanisms:
+  salience:
+    status: none
+    note: >-
+      It records everything in the window you're working in, except private windows, password managers and apps you exclude. The homepage describes no step that judges what's worth keeping.
+
+  emotional:
+    status: unknown
+    note: The homepage doesn't say whether feeling affects anything it keeps.
+
+  decay:
+    status: partial
+    depth: 1
+    note: >-
+      You can set how long history is kept, in the app. That's a setting you choose; nothing is said to fade on its own.
+    source: https://remyndai.com
+
+  interference:
+    status: unknown
+    note: The homepage doesn't say whether anything notices near-copies or conflicts.
+
+  retrieval:
+    status: unknown
+    note: The homepage doesn't say whether finding something changes how it's kept or ranked.
+
+  association:
+    status: partial
+    depth: 1
+    note: >-
+      Screen text and call transcripts sit in one timeline, and a search result jumps back to the frame it came from. The homepage describes no other links between memories.
+    source: https://remyndai.com
+
+  prospective:
+    status: partial
+    depth: 1
+    note: >-
+      When a call ends, a summary is written on its own (on by default, on every plan). That runs at a set moment; nothing is said to bring a past memory back without being asked.
+    source: https://remyndai.com
+
+  consolidation:
+    status: unknown
+    note: >-
+      On paid plans their cloud AI writes a "narrative" from extracted text and transcripts, but the homepage doesn't say what it is or whether it reworks the stored history.
+
+  reconsolidation:
+    status: unknown
+    note: The homepage doesn't say whether history can be corrected or keeps old versions.
+
+  episodic-semantic:
+    status: unknown
+    note: >-
+      Call summaries and the paid narrative condense moments, but the homepage doesn't say whether anything draws general knowledge from them.
+
+  schema:
+    status: unknown
+    note: The homepage doesn't describe a kept picture of you, other people or projects.
+
+flow:
+  steps:
+    - label: You work
+      detail: The window in focus and your calls are recorded.
+    - label: Read and transcribe
+      detail: On-screen text is read on your device; calls are transcribed into the timeline.
+    - label: Store
+      detail: Recordings, text, timeline and index in your user Library.
+    - label: Search or ask
+      detail: You with Control + Space, or an agent through the CLI or MCP server.
+  loop:
+    to: 0
+    label: next day
+
+checked: 2026-12-20
+sources:
+  - label: ReMynd homepage (features, privacy and FAQ)
+    url: https://remyndai.com
