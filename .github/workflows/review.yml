@@ -196,6 +196,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      issues: write # to close the issue the pull request closes
       checks: read # to read the check on the commit
       statuses: read
     env:
@@ -234,6 +235,20 @@ jobs:
           HOOK: ${{ secrets.SITE_DEPLOY_HOOK }}
         run: |
           if [ -n "$HOOK" ]; then curl -fsS -X POST "$HOOK" > /dev/null && echo "Rebuild requested." || echo "::warning::The rebuild request failed."; fi
+
+      # "Closes #N" doesn't close anything when this workflow's token merges (the intake's
+      # issues #50, #55 and #57 all stayed open), so the issues the pull request is
+      # linked to are closed here.
+      - name: Close the issues it closes
+        if: steps.merge.outcome == 'success'
+        run: |
+          for ISSUE in $(gh pr view "$NUMBER" --repo "$GITHUB_REPOSITORY" --json closingIssuesReferences --jq '.closingIssuesReferences[].number'); do
+            if [ "$(gh issue view "$ISSUE" --repo "$GITHUB_REPOSITORY" --json state --jq .state)" = "OPEN" ]; then
+              gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" --reason completed \
+                --comment "#$NUMBER merged, so this is done: the page is live on counterparts.ai a minute or two from now. Thank you!" ||
+                echo "::warning::Couldn't close #$ISSUE."
+            fi
+          done
 
       - name: Say so if the merge didn't happen
         if: failure() && steps.merge.outcome == 'failure'
