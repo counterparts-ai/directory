@@ -24,7 +24,7 @@ links:
 openness: closed
 
 summary: >-
-  ReMynd runs on your Mac or Windows PC and records the window you're working in. Text on screen is read on your device and made searchable. Calls in Zoom, Google Meet, Microsoft Teams and Slack Huddles are recorded and transcribed into the same timeline. Recordings, extracted text, the timeline and the search index are stored in your user Library by default. You search or ask with Control + Space and jump back to the frame a result came from. Once you turn it on in Settings, Claude Code, Codex, Claude Desktop and other MCP agents can look up what you worked on through a read-only command line tool or an MCP server.
+  ReMynd runs on your Mac or Windows PC and records the window you're working in. Text on screen is made searchable; on a Mac it's read on your device with Apple Vision, and the homepage doesn't say how this works on Windows. Calls in Zoom, Google Meet, Microsoft Teams and Slack Huddles are recorded and transcribed into the same timeline. Recordings, extracted text, the timeline and the search index are stored in your user Library by default. You search or ask with Control + Space and jump back to the frame a result came from. Once you turn it on in Settings, Claude Code, Codex, Claude Desktop and other MCP agents can look up what you worked on through a read-only command line tool or an MCP server.
 forWho: >-
   People who want to find what they saw or heard on their computer later, and who want their AI coding agents and chat apps to know what they worked on.
 remembers: >-
@@ -63,7 +63,7 @@ facts:
     - Any MCP agent
   license: Proprietary (closed source; the homepage names no license)
   price: >-
-    Free to download and run, with search, call transcripts, the timeline and agent access. Paid plans (Personal and Teams, per the issue) add cloud backup and the cloud-written narrative; prices aren't on the homepage.
+    Free to download and run, with search, call transcripts, the timeline and agent access. Paid plans add cloud backup and the cloud-written narrative. The homepage doesn't name the paid plans or give their prices.
   tags:
     runs:
       - local
