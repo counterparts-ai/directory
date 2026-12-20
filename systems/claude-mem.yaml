@@ -163,7 +163,8 @@ hood:
     A separate “observer” AI (Claude Haiku by default) watches each tool step and writes notes,
     plus a summary after each reply. The AI you talk to doesn't write them.
   stores: >-
-    A SQLite database on your machine, with a local Chroma index for meaning-based search.
+    A SQLite database on your machine, which since v17.5.0 also holds the index for meaning-based
+    search, made by a small model on your machine (a separate Chroma program before).
     Optional sync to their cloud. If your own agent can't sort them, the interactive installer's
     setup page can also upload your last 30 days of prompts there: since v15.8.3 only if you say
     yes (v15.2.0 to v15.8.2 didn't ask).
@@ -194,10 +195,10 @@ mechanisms:
     status: partial
     depth: 1
     note: >-
-      Nothing fades note by note, but meaning-based search only looks back 90 days by default,
-      and the start of a session shows just the newest notes.
+      Nothing fades note by note, but meaning-based search only looks back 90 days by default
+      (a setting changes or removes the window), and the start of a session shows just the newest notes.
     source: >-
-      https://github.com/thedotmack/claude-mem/blob/main/src/services/worker/search/strategies/ChromaSearchStrategy.ts
+      https://github.com/thedotmack/claude-mem/blob/main/src/shared/search-settings.ts
 
   interference:
     status: partial
