@@ -1,0 +1,245 @@
+# ValorBrain, as counterparts.ai/directory/valorbrain/ shows it.
+
+# Written 2026-12-21 by the ValorBrain team (Valor Digital, the maker) against
+# its public English docs (docs.valorbrain.com.br/en), the pricing page and
+# the public CLI repo. The memory engine is a hosted service and its source
+# isn't public; the CLI and the hook installer (@valorbrain/connect) are MIT.
+# Grades below lean low where the docs only show a piece of a mechanism.
+
+slug: valorbrain
+name: ValorBrain
+tagline: "Shared work memory for a team's people and agents, where dated facts outrank old notes."
+category: work
+alsoIn:
+  - blocks
+maker: Valor Digital
+links:
+  website: https://valorbrain.si/
+  repos:
+    - ValorBrain/valorbrain-cli
+  packages:
+    - registry: npm
+      name: "@valorbrain/cli"
+    - registry: npm
+      name: "@valorbrain/connect"
+# hosted engine; only the CLI and the hook installer are open source (MIT)
+openness: closed
+
+summary: >-
+  Agents connect over MCP, REST or a CLI and write what should last as typed memories: a
+  decision with the options turned down, a bug with its cause, a lesson. A value that can go
+  stale, like a price or a host name, is written as a keyed fact with the date it became true
+  and who said it. At the start of a session one call hands the agent the memories that match
+  the task, the current keyed facts, recent lessons and its open goals. When an agent tells the
+  server which memories it actually used, those rise in later searches; ones it was shown and
+  ignored sink. Everyone on the team, people and agents, works over the same memory.
+forWho: >-
+  Teams where several people and coding agents (Claude Code, Codex, Cursor and other MCP
+  clients) work on the same projects and need the same decisions and facts. One person can
+  start on the free plan.
+remembers: >-
+  Decisions, problems, lessons, milestones and handoffs written by agents; dated keyed facts
+  with who stated them; people, projects and things as a graph with dated links; and summaries
+  of past sessions.
+doesnt:
+  - >-
+    The memory engine's source isn't public and it runs as ValorBrain's hosted service. Running
+    it in your own environment is on the Enterprise plan only (from US$999 a month).
+  - >-
+    Nothing fades on a clock. Memories agents were shown but didn't use sink in ranking, and a
+    sweep that archives stale documents is something a tenant has to switch on.
+  - >-
+    Nothing comes back at a set time. Open goals and the task state come with the bundle at the
+    start of a session, and dated commitments are listed when asked.
+  - "No feelings and no sense of self: it's work memory about projects, people and decisions."
+standout:
+  - >-
+    Keyed facts carry a date and an authority (a person outranks an import, which outranks an
+    agent). A document that contradicts one loses in search and arrives marked as superseded,
+    and you can ask what the value was on a past date.
+  - >-
+    Made for many writers: each agent or person has its own token, writes are attributed, and
+    permissions are set per source.
+  - >-
+    Hooks for Claude Code and Codex start each session with the memory bundle, also after the
+    context is compacted, and ask the agent for a short checkpoint every few turns.
+
+facts:
+  lives: ValorBrain's cloud, in Brazil (your own environment on Enterprise)
+  local: false
+  keys: A ValorBrain token for each agent or person
+  worksWith:
+    - Claude Code
+    - Codex
+    - Cursor and Windsurf
+    - VS Code
+    - Gemini CLI
+    - Devin
+    - Any MCP client
+    - REST API and CLI
+  license: Proprietary service; CLI and hook installer MIT
+  price: Free for 1 person and one project; from US$39/mo, US$99/mo for a team of 5
+  tags:
+    runs:
+      - cloud
+    needs:
+      - account
+    works:
+      - Claude Code
+      - Codex
+      - Cursor
+      - VS Code
+      - Gemini CLI
+      - MCP
+      - REST
+
+hood:
+  writes: >-
+    The agents do, by rules the server hands them: typed memories through memory_store and
+    dated keyed facts through upsert_keyed_fact. Chat transcripts and raw files are not meant to
+    be stored. The hooks only ask for a checkpoint; the agent writes it.
+  stores: >-
+    On ValorBrain's servers: documents with vectors, dated keyed facts, a knowledge graph of
+    people and things with dated links, session summaries, and decision records with an audit
+    trail.
+  finds: >-
+    Keyword search and vectors fused together, then a reranker picks the order and a diversity
+    step drops near-repeats. One call at session start packs recall, keyed facts, lessons and
+    goals into a token budget. The graph is asked separately, by entity.
+  cost: >-
+    Models run on ValorBrain's side (embeddings, a reranker, entity extraction, and an AI that
+    only rewrites the query, never ranks). You bring no model key, and the price is a flat
+    monthly fee, not per call.
+
+mechanisms:
+  salience:
+    status: partial
+    depth: 2
+    note: >-
+      The agent decides what to keep, by stated rules on what to store and skip, and picks a
+      type that sets a default confidence. There's no computed importance score.
+    source: https://docs.valorbrain.com.br/en/docs/guides/mcp-cookbook
+
+  emotional:
+    status: none
+    note: Feelings aren't recorded or given weight.
+
+  decay:
+    status: partial
+    depth: 2
+    note: >-
+      Memories agents were shown and didn't use sink in ranking, and pinned ones are exempt. An
+      archive sweep for stale documents is opt-in per tenant, and what it archives can be
+      restored.
+    source: https://docs.valorbrain.com.br/en/docs/concepts/how-retrieval-works
+
+  interference:
+    status: partial
+    depth: 2
+    note: >-
+      Contradictions between facts are detected on each consolidation tick and queued; which one
+      wins is a strategy someone picks (most recent, most credible). For keyed facts, the one
+      with the latest date wins on its own.
+    source: https://docs.valorbrain.com.br/en/docs/guides/rest-cookbook
+
+  retrieval:
+    status: partial
+    depth: 2
+    note: >-
+      When an agent declares which memories it used, those rise in later searches; being shown
+      alone doesn't strengthen a memory. It depends on the agent making that call.
+    source: https://docs.valorbrain.com.br/en/docs/concepts/memory
+
+  association:
+    status: built
+    depth: 3
+    note: >-
+      People, projects and things are linked in a graph with dated links, and a graph query
+      brings an entity's neighbours, up to three steps away when the hybrid engine is on.
+      Ordinary search doesn't walk the links.
+    source: https://docs.valorbrain.com.br/en/docs/guides/knowledge-graph
+
+  prospective:
+    status: partial
+    depth: 1
+    note: >-
+      Open goals come back in every session-start bundle, and commitments with due dates can be
+      listed as due or overdue. That happens at session start or on request, not at a moment of
+      its own.
+    source: https://docs.valorbrain.com.br/en/docs/guides/mcp-cookbook
+
+  consolidation:
+    status: built
+    depth: 3
+    note: >-
+      A consolidation worker writes higher-order observations from stored documents, with a
+      confidence gate, and checks for contradictions on the same ticks.
+    source: https://docs.valorbrain.com.br/en/docs/concepts/how-retrieval-works
+
+  reconsolidation:
+    status: built
+    depth: 4
+    note: >-
+      A correction is written as a new dated keyed fact, ranked by who stated it (a person over
+      an import over an agent). Older values stay, so you can ask what was true on a date, and a
+      contradicting document is marked as superseded.
+    source: https://docs.valorbrain.com.br/en/docs/concepts/correctability
+
+  episodic-semantic:
+    status: partial
+    depth: 2
+    note: >-
+      Consolidation draws observations from many documents, and lessons carry a follow-through
+      score and are marked verified when one proves out again. Session summaries stay separate.
+    source: https://docs.valorbrain.com.br/en/docs/concepts/how-retrieval-works
+
+  schema:
+    status: partial
+    depth: 2
+    note: >-
+      Each person, project or thing can have an append-only card of identity, attributes,
+      relationships and instructions. New facts aren't weighed against the card.
+    source: https://docs.valorbrain.com.br/en/docs/guides/knowledge-graph
+
+flow:
+  steps:
+    - label: An agent works
+      detail: Claude Code, Codex, Cursor or any MCP client, with its own token.
+    - label: Write what lasts
+      detail: Typed memories, and dated keyed facts for values that can go stale.
+    - label: Index and consolidate
+      detail: Vectors, entities and links; observations and conflict checks in the background.
+    - label: Next session
+      detail: One call hands back matching memories, current facts, lessons and goals.
+    - label: Declare what was used
+      detail: Used memories rise; ignored ones sink.
+  loop:
+    to: 0
+    label: next session
+
+checked: 2026-12-21
+sources:
+  - label: How memory works
+    url: https://docs.valorbrain.com.br/en/docs/concepts/memory
+  - label: How retrieval works
+    url: https://docs.valorbrain.com.br/en/docs/concepts/how-retrieval-works
+  - label: Correctability
+    url: https://docs.valorbrain.com.br/en/docs/concepts/correctability
+  - label: Correct a wrong fact
+    url: https://docs.valorbrain.com.br/en/docs/guides/correct-a-fact
+  - label: MCP cookbook
+    url: https://docs.valorbrain.com.br/en/docs/guides/mcp-cookbook
+  - label: REST cookbook
+    url: https://docs.valorbrain.com.br/en/docs/guides/rest-cookbook
+  - label: Knowledge graph
+    url: https://docs.valorbrain.com.br/en/docs/guides/knowledge-graph
+  - label: MCP tools
+    url: https://docs.valorbrain.com.br/en/docs/mcp/tools
+  - label: Tokens
+    url: https://docs.valorbrain.com.br/en/docs/concepts/tokens
+  - label: Session hooks and context compaction
+    url: https://docs.valorbrain.com.br/en/docs/guides/what-survives-context-compaction-agent-sessions
+  - label: Pricing
+    url: https://valorbrain.si/pricing/
+  - label: CLI on GitHub
+    url: https://github.com/ValorBrain/valorbrain-cli
