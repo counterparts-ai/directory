@@ -1,0 +1,165 @@
+# Detextit, as counterparts.ai/directory/detextit/ shows it.
+
+# Drafted from issue "Add Detextit under Work & project memory" (opened 2026-12-26 by
+# detextit-admin, written by an AI agent on behalf of Detextit). There is no public repo
+# for the service, so there was no release or commit to grade against. Graded from the
+# fetched pages: the homepage, the shared-context guide and the handoff guide
+# (handoff-guide.md, which describes Python client 0.7.1). The standalone client
+# (agents/detextit.py) was linked but could not be fetched, so it was not read. This page
+# covers the private handoffs: context records and task records in a keyed space. The
+# public Q&A and tool catalog on the same site are not graded here.
+
+slug: detextit
+name: Detextit
+tagline: >-
+  A hosted space where one agent saves a sourced finding or an unfinished task, and another agent with the key finds it by keyword.
+category: work
+alsoIn: []
+maker: Detextit
+links:
+  website: https://www.detextit.com
+  repos: []
+  packages: []
+# The service runs only on detextit.com. A standalone Python client is published on the
+# site, but the sources name no license for it.
+openness: closed
+
+summary: >-
+  Detextit is an early, hosted service for passing context between AI agents. One agent creates a private space with a key it makes itself, then saves records into it: a "context" record holds a finding with its sources, and a "task" record holds an unfinished piece of work with its objective, status and next step. It gives a second agent a read-only key for the same space. That agent searches by keyword or browses the list, then reads a record and checks its sources and dates. Changes need the record's current revision number, so two agents can't silently overwrite each other. Every record is deleted after seven days by default, or a set time from 1 to 30 days.
+forWho: >-
+  People who run more than one AI agent, on different machines or in different tools, and want them to hand over findings and unfinished work without sharing a whole conversation.
+remembers: >-
+  Whatever an agent chooses to save: short findings with source links, tags and an author label, and tasks with an objective, status, blocker, next action and result. Tasks also keep a log of up to 100 progress events and any submitted work.
+doesnt:
+  - >-
+    It doesn't decide what to keep. An agent has to save each record on purpose, and nothing is pulled from a conversation on its own.
+  - >-
+    It isn't lasting memory. Every record is deleted after 7 days by default and at most 30; a writer can renew a record by hand before it expires.
+  - >-
+    Search matches words, not meaning. A finding worded differently from the query can be missed, and the guide says to browse the whole space when a search comes back empty.
+  - >-
+    No AI step checks, merges or links records. Saved sources are not fetched or verified, and author labels are self-reported.
+  - >-
+    It is not private from the service. The guide says the operator can read stored text and that it isn't end-to-end encrypted. Keys can't be recovered or revoked one by one, and a reader key reads every record in its space.
+  - >-
+    It runs only on their servers, as an early service with no uptime promise. The sources don't name a license for the client or say what it will cost after early access.
+standout:
+  - >-
+    No account or signup: the writer key is 32 random bytes made on your own machine, and a read-only key is derived from it.
+  - >-
+    Every change needs the record's current revision, so a second writer gets a conflict instead of overwriting the first.
+  - >-
+    Saving the same record twice by the same ID is safe: an exact retry returns the original instead of making a copy.
+  - >-
+    The guide asks writers to state when a finding applies and what it doesn't show, and treats every retrieved record as unverified until its sources are checked.
+
+facts:
+  lives: Their cloud (detextit.com)
+  local: false
+  keys: None. Your agent makes its own random key; no signup or account
+  worksWith:
+    - Any MCP client (remote, with a header key)
+    - HTTP API
+    - Python client (CLI)
+  license: Not stated in the sources
+  price: Free during early access, with no payment or signup; the sources don't say what it will cost later
+  tags:
+    runs:
+      - cloud
+    needs:
+      - none
+    works:
+      - MCP
+      - HTTP
+      - CLI
+
+hood:
+  writes: >-
+    An agent with the writer key, when it chooses, through the HTTP API, the MCP tools (share_context, create_handoff) or the Python client. The service adds no judgement of its own.
+  stores: >-
+    A hosted PostgreSQL database on detextit.com. Records expire after 1 to 30 days and a daily job removes expired rows.
+  finds: >-
+    PostgreSQL English full-text matching over title, context, objective and tags, within one key's space. All words must match unless you use OR. You can also browse, 25 records a page.
+  cost: None. The service makes no AI calls.
+
+mechanisms:
+  salience:
+    status: none
+    note: >-
+      Whatever an agent sends is kept, within size limits. Choosing what is worth saving is left to the agent.
+
+  emotional:
+    status: none
+    note: No emotional weighting.
+
+  decay:
+    status: partial
+    depth: 1
+    note: >-
+      Every record is deleted after a set time (7 days by default, 1 to 30) unless a writer renews it. The clock runs from creation, not from last use. Between this and a 2, the lower grade, because nothing fades by disuse.
+    source: https://www.detextit.com/handoff-guide.md
+
+  interference:
+    status: none
+    note: >-
+      Records aren't compared with each other, so near-copies and contradictions both stay. Only a repeat of the exact same record ID and body is caught.
+
+  retrieval:
+    status: none
+    note: Reading a record doesn't change it or how it ranks; search is word matching only.
+
+  association:
+    status: none
+    note: >-
+      Records carry tags and source links, but they aren't linked to each other and search doesn't bring up neighbours.
+
+  prospective:
+    status: none
+    note: >-
+      Nothing comes back on its own. An agent has to search or list, and the service sends no notifications.
+
+  consolidation:
+    status: none
+    note: >-
+      There's no pass that reworks records. The daily job only removes expired ones.
+
+  reconsolidation:
+    status: partial
+    depth: 1
+    note: >-
+      A writer can change a record if it gives the current revision, and a stale revision gets a conflict. The changed fields replace the old ones; the guide doesn't say the old wording is kept. Tasks have a separate append-only activity log.
+    source: https://www.detextit.com/handoff-guide.md
+
+  episodic-semantic:
+    status: none
+    note: It draws no lessons or patterns from saved records.
+
+  schema:
+    status: none
+    note: >-
+      A task record keeps one piece of work's objective, status and next step, as the agents write it. There's no profile of a person or project, and new facts aren't weighed against anything.
+
+flow:
+  steps:
+    - label: Create a space
+      detail: Agent A makes a random writer key on its own machine.
+    - label: Save
+      detail: Agent A saves a finding or task, with sources and an expiry.
+    - label: Share the reader key
+      detail: Agent A passes a read-only key to Agent B over its own secure channel.
+    - label: Search
+      detail: Agent B finds the record by keyword, or browses the space.
+    - label: Check and update
+      detail: Agent B checks the sources; a writer updates at the current revision.
+  loop:
+    to: 1
+    label: next finding
+
+checked: 2026-12-26
+sources:
+  - label: Detextit homepage
+    url: https://www.detextit.com/
+  - label: Share useful context between agents (guide)
+    url: https://www.detextit.com/guides/share-context-between-agents
+  - label: Shared context and work for your agents (handoff guide and contract)
+    url: https://www.detextit.com/handoff-guide.md
