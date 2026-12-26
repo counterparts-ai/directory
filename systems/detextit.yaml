@@ -96,7 +96,7 @@ mechanisms:
     status: partial
     depth: 1
     note: >-
-      Every record is deleted after a set time (7 days by default, 1 to 30) unless a writer renews it. The clock runs from creation, not from last use. Between this and a 2, the lower grade, because nothing fades by disuse.
+      Every record is deleted after a set time (7 days by default, 1 to 30) unless a writer renews it. The clock runs from creation, not from last use. Nothing fades by disuse, so this is depth 1.
     source: https://www.detextit.com/handoff-guide.md
 
   interference:
