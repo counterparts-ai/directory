@@ -1,0 +1,175 @@
+# CoContext, as counterparts.ai/directory/cocontext/ shows it.
+
+# Drafted from issue "Add CoContext to the AI memory directory" (opened 2026-12-26 by
+# andriidaien, who says they work on CoContext). The linked repo, CoContext/docs at commit
+# cf127ddda3cf92f3a953e4a3f5d9fb4f97526510, holds only a README with public documentation;
+# the server itself is closed source, so there was no code to grade. Graded from the fetched
+# pages: that README, the homepage (with its FAQ), the privacy policy and the MCP registry
+# entry (server version 0.6.2). Mechanisms the sources don't describe are graded unknown.
+
+slug: cocontext
+name: CoContext
+tagline: >-
+  A hosted MCP server that keeps the details you choose from an AI chat, so you or people you invite can open them in other chats and other assistants.
+category: work
+alsoIn: []
+maker: CoContext
+links:
+  website: https://cocontext.app
+  repos:
+    - CoContext/docs
+  packages: []
+# The server is closed source. The public repo holds only documentation, with no license file.
+openness: closed
+
+summary: >-
+  CoContext is a hosted service that your AI assistant connects to over MCP. In a chat, you ask the assistant to save selected details into a named "context": an overview and Markdown sections, with a history of every change, its author and its time. In another chat, with the same assistant or a different one, you open that context by name and the assistant reads the overview, single sections or what changed since your last visit. Writing is off by default in each chat. You can switch it to Manual, where the assistant saves only when you ask, or Auto, where it decides which decisions to save as you talk. An owner can invite other people as viewers or editors, who use the context from their own chats.
+forWho: >-
+  People who split one task across several AI chats or assistants, and small groups (couples, friends, teams) who want to share decisions and questions while each keeps using their own AI chat.
+remembers: >-
+  What the assistant is asked or chooses to save: decisions, details, questions for other people and their answers, kept as an overview and Markdown sections with a full change history.
+doesnt:
+  - >-
+    It doesn't read your chats. It only keeps what your assistant sends it, and nothing is written in a chat until you switch on Manual or Auto there.
+  - >-
+    Nothing comes back on its own. The assistant checks for changes only when it calls CoContext, and there's no notification or background polling.
+  - >-
+    Removing text from a context doesn't remove it from history. Everyone with access can read and export earlier versions, and copies people made can remain.
+  - >-
+    Nothing fades. Saved material and its history stay until the owner deletes the context.
+  - >-
+    It isn't private from the service. The privacy policy says data is encrypted at rest on a server in Germany but not end-to-end, the operator can read it, and diagnostic logs can hold the text you submit for up to 72 hours unless the assistant sends mask=true.
+  - >-
+    Your account can be found by context owners: a search shows up to five masked email addresses, and an owner who grants you access sees your full address.
+  - >-
+    It runs only on their servers and needs a Google sign-in. The server is closed source, and the public docs repo has no license.
+standout:
+  - >-
+    One context can be opened from different assistants (Claude, ChatGPT, Codex, Gemini and other remote MCP clients) and by different people, each in their own chat.
+  - >-
+    Writing is set per context and per chat: Off, Manual or Auto. Roles (viewer, editor, owner) apply across every chat.
+  - >-
+    Every change carries an author and a time, and the assistant can ask for only what changed since your last visit, which is tracked for your account across chats.
+  - >-
+    You can leave a question for a person or the whole group in a context, and they find it when they next check.
+
+facts:
+  lives: Their cloud (a server in Germany)
+  local: false
+  keys: A Google account to sign in; your AI app must support remote MCP servers with OAuth
+  worksWith:
+    - Claude (web, desktop, mobile, Claude Code)
+    - ChatGPT (web)
+    - Codex (desktop, CLI)
+    - Gemini (web)
+    - Antigravity
+    - Any remote MCP client with OAuth
+  license: None stated; the server is closed source and the docs repo has no license file
+  price: >-
+    Free; the homepage says it currently has no subscription fee. Your AI app may need a paid plan or workspace approval for custom MCP connections.
+  tags:
+    runs:
+      - cloud
+    needs:
+      - account
+    works:
+      - Claude
+      - ChatGPT
+      - Codex
+      - Gemini
+      - MCP
+
+hood:
+  writes: >-
+    Your connected assistant, through CoContext's MCP tools. In Manual it saves when you ask; in Auto it decides which decisions to save as you talk. Writing is off by default, and only owners and editors can write.
+  stores: >-
+    A MongoDB database on CoContext's server in Germany, on an encrypted volume: each context's overview, Markdown sections, questions and revisions, with authors and timestamps.
+  finds: >-
+    You open a context by name, and the assistant asks for the overview, single sections, or the changes since an earlier visit. The docs don't describe any search inside a context.
+  cost: >-
+    The sources describe no AI calls by CoContext itself. Your own assistant does the reading and writing, within your AI plan's limits.
+
+mechanisms:
+  salience:
+    status: partial
+    depth: 1
+    note: >-
+      With Auto switched on in a chat, your assistant chooses what to save, guided to keep agreed decisions and completed work and leave out brainstorming. It's the assistant's judgement with no score, and writing starts off, so this is depth 1.
+    source: https://cocontext.app/
+
+  emotional:
+    status: unknown
+    note: The sources don't say whether feeling affects what is saved.
+
+  decay:
+    status: none
+    note: >-
+      Nothing fades. The privacy policy says shared material and its history are kept until the owner deletes the context.
+
+  interference:
+    status: unknown
+    note: >-
+      The sources don't describe a step that spots a new entry repeating or contradicting an old one. Corrections happen when you or the assistant make them.
+
+  retrieval:
+    status: unknown
+    note: The sources don't say whether reading an entry changes how it is kept or offered.
+
+  association:
+    status: unknown
+    note: >-
+      A context holds sections and questions, but the sources don't describe links between entries.
+
+  prospective:
+    status: none
+    note: >-
+      Nothing comes back on its own. The assistant sees changes only when it calls CoContext, and the FAQ says there's no background polling or push notification.
+
+  consolidation:
+    status: unknown
+    note: The sources don't describe any pass that reworks a context between sessions.
+
+  reconsolidation:
+    status: partial
+    depth: 2
+    note: >-
+      You or the assistant can correct an entry or a set of changes saved together. The correction is added to history and earlier versions stay readable, with author and time. Correcting is left to whoever edits, and it isn't weighed or dated against the old entry.
+    source: https://cocontext.app/
+
+  episodic-semantic:
+    status: unknown
+    note: The sources don't describe a step that draws general lessons from saved entries.
+
+  schema:
+    status: partial
+    depth: 2
+    note: >-
+      Each context keeps an overview and Markdown sections for one topic or project. The sources don't say new facts are weighed against it.
+    source: https://github.com/CoContext/docs/blob/cf127ddda3cf92f3a953e4a3f5d9fb4f97526510/README.md
+
+flow:
+  steps:
+    - label: You chat
+      detail: In any connected AI app, you discuss a task as usual.
+    - label: Save to a context
+      detail: In Manual or Auto, the assistant saves chosen details to a named context.
+    - label: Kept with history
+      detail: Overview and sections are stored, each change with its author and time.
+    - label: Open elsewhere
+      detail: Another chat, assistant or invited person opens the context by name.
+    - label: Catch up
+      detail: The assistant reads the overview, sections or what changed since last time.
+  loop:
+    to: 1
+    label: next update
+
+checked: 2026-12-26
+sources:
+  - label: CoContext docs (README)
+    url: https://github.com/CoContext/docs/blob/cf127ddda3cf92f3a953e4a3f5d9fb4f97526510/README.md
+  - label: CoContext homepage and FAQ
+    url: https://cocontext.app/
+  - label: Privacy policy
+    url: https://cocontext.app/privacy/
+  - label: MCP registry entry
+    url: https://registry.modelcontextprotocol.io/v0.1/servers/app.cocontext%2Fmcp/versions/latest
