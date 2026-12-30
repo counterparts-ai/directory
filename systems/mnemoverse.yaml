@@ -6,12 +6,12 @@
 # behind it is a closed hosted service. So grades come from the server's code
 # where it states what the hosted service does (src/tools.ts, src/prompts.ts),
 # and from the docs. The code is plainer than some names suggest: memory_stats
-# reports "episodes", "prototypes" and an average "importance", but the code
-# says consolidation is not running on the hosted service and that the hosted
-# service does not score writes (it refuses exact duplicates only, since
-# 2026-12-20). Graded from the code. "Valence" here is how well recalls turned
-# out, not feeling. The "room" commands that let agents wake each other are
-# messaging between agents, not graded as memory.
+# reports "episodes", "prototypes" and an average "importance", but the
+# changelog says consolidation is switched off on the hosted service, and the
+# code says the hosted service does not score writes (it refuses exact
+# duplicates only, since 2026-12-20). Graded from the code. "Valence" here is
+# how well recalls turned out, not feeling. The "room" commands that let agents
+# wake each other are messaging between agents, not graded as memory.
 
 slug: mnemoverse
 name: Mnemoverse
@@ -44,7 +44,7 @@ doesnt:
   - >-
     It doesn't save on its own. The AI has to call the save tool, and without the memory rules you paste into your agent's instructions, it usually saves only when asked.
   - >-
-    Nothing fades and nothing is merged. The code says the merging stage isn't running on the hosted service, and memories stay until you delete them.
+    Nothing fades and nothing is merged. The changelog says the merging stage is switched off on the hosted service, and memories stay until you delete them.
   - >-
     There is no delete tool in MCP. Deleting a memory is a separate call to the REST API with an API key.
   - >-
@@ -82,7 +82,7 @@ facts:
     - Python SDK
   license: MIT (MCP server); the engine is a closed hosted service
   price: >-
-    Free plan (1,000 queries a day, 10,000 stored memories, no card); paid plan prices aren't in the sources
+    Free plan (1,000 queries a day, 10,000 stored memories, no card), as the README's first lines say; paid plan prices aren't in the sources
   tags:
     runs:
       - cloud
@@ -122,8 +122,8 @@ mechanisms:
   decay:
     status: none
     note: >-
-      Nothing fades or is deleted on its own. The changelog says nothing time-decays and nothing is auto-deleted; a low rating only moves a memory down the ranking.
-    source: https://github.com/mnemoverse/mcp-memory-server/blob/v0.24.0/CHANGELOG.md
+      Nothing fades or is deleted on its own. The README's retention row says a wrong memory is fixed by writing a new one, and a memory is deleted only through the REST API. A low rating only moves a memory down the ranking.
+    source: https://github.com/mnemoverse/mcp-memory-server/blob/v0.24.0/README.md
 
   interference:
     status: partial
