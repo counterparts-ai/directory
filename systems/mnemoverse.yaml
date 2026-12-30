@@ -1,0 +1,206 @@
+# Mnemoverse, as counterparts.ai/directory/mnemoverse/ shows it.
+
+# Drafted from a directory issue, against release v0.24.0 of
+# mnemoverse/mcp-memory-server and the two linked docs pages (which still name
+# v0.23.1 as current). Only the MCP server is open (MIT); the memory engine
+# behind it is a closed hosted service. So grades come from the server's code
+# where it states what the hosted service does (src/tools.ts, src/prompts.ts),
+# and from the docs. The code is plainer than some names suggest: memory_stats
+# reports "episodes", "prototypes" and an average "importance", but the code
+# says consolidation is not running on the hosted service and that the hosted
+# service does not score writes (it refuses exact duplicates only, since
+# 2026-12-20). Graded from the code. "Valence" here is how well recalls turned
+# out, not feeling. The "room" commands that let agents wake each other are
+# messaging between agents, not graded as memory.
+
+slug: mnemoverse
+name: Mnemoverse
+tagline: A hosted memory service that gives AI tools one shared memory through MCP.
+category: blocks
+alsoIn:
+  - work
+maker: Mnemoverse
+links:
+  website: https://mnemoverse.com
+  repos:
+    - mnemoverse/mcp-memory-server
+  packages:
+    - registry: npm
+      name: "@mnemoverse/mcp-memory-server"
+    - registry: pypi
+      name: mnemoverse
+# the MCP server and Python SDK are MIT; the memory engine is a closed hosted service
+openness: partly
+
+summary: >-
+  Mnemoverse keeps memories for your AI tools on its own servers, under your account. The AI saves a short statement, such as a preference or a decision, by calling a tool. Later, in the same tool or a different one, it searches by meaning and gets the closest matches back. If a recalled memory helped or misled, the AI can rate it, and that changes how it ranks next time. To fix a wrong memory, the AI writes a new one and names the old one, which is kept as history. Shared rooms let several accounts work from one pool of memories.
+forWho: >-
+  People who use several AI tools (Claude Code, Cursor, VS Code, ChatGPT and other MCP clients) and want one memory across them, and developers who want hosted memory for their agents.
+remembers: >-
+  Short statements the AI or you choose to save: preferences, decisions, project facts, lessons and people's roles, each with optional concept labels, a domain and an event date.
+doesnt:
+  - >-
+    The memory engine's code isn't public. The open MIT code is the MCP server that talks to it. Your memories are kept on Mnemoverse's servers; self-hosting the engine is only offered on Enterprise plans, by agreement.
+  - >-
+    It doesn't save on its own. The AI has to call the save tool, and without the memory rules you paste into your agent's instructions, it usually saves only when asked.
+  - >-
+    Nothing fades and nothing is merged. The code says the merging stage isn't running on the hosted service, and memories stay until you delete them.
+  - >-
+    There is no delete tool in MCP. Deleting a memory is a separate call to the REST API with an API key.
+  - >-
+    Only exact repeats are refused. Near-copies are both kept, and an old memory is only marked replaced when the AI names it. Entries in shared rooms can't be replaced.
+  - >-
+    No profiles of people or projects, no emotional weighting, and no reminders that come back on their own.
+standout:
+  - >-
+    One memory across many tools: any tool signed in to the same account reads and writes the same memories.
+  - >-
+    Rating a recalled memory as helpful or wrong changes how it ranks in later searches.
+  - >-
+    Corrections keep history: a replaced memory stays readable, and you can list every revision of one memory.
+  - >-
+    Shared rooms: a pool of memories several accounts can read and write, joined by invite code.
+  - >-
+    Concepts saved with memories are linked with weights, and the AI can look at those links directly.
+
+facts:
+  lives: Mnemoverse's cloud
+  local: false
+  keys: A Mnemoverse account, by browser sign-in or an API key
+  worksWith:
+    - Claude Code
+    - Claude Desktop
+    - Cursor
+    - VS Code
+    - ChatGPT
+    - Devin Desktop (Windsurf)
+    - Zed
+    - JetBrains
+    - Cline
+    - Gemini CLI
+    - Any MCP client
+    - Python SDK
+  license: MIT (MCP server); the engine is a closed hosted service
+  price: >-
+    Free plan (1,000 queries a day, 10,000 stored memories, no card); paid plan prices aren't in the sources
+  tags:
+    runs:
+      - cloud
+    needs:
+      - account
+    works:
+      - Claude Code
+      - Cursor
+      - VS Code
+      - ChatGPT
+      - MCP
+      - Python
+
+hood:
+  writes: >-
+    The AI calls memory_write, when you ask or when memory rules in its instructions tell it to. The setup_memory prompt gives you those rules to paste in. The hosted service refuses only text that is already saved word for word.
+  stores: >-
+    Mnemoverse's hosted engine, under your account, split into domains you name. Shared rooms are separate stores.
+  finds: >-
+    Search by meaning, ranked, which can pull in memories linked through shared concepts. Ratings change the ranking. There is also a newest-first feed, and filters by date and concept.
+  cost: >-
+    The MCP server makes no AI calls of its own. What models the hosted engine runs isn't documented; the free plan counts reads, writes and ratings against a daily limit.
+
+mechanisms:
+  salience:
+    status: partial
+    depth: 2
+    note: >-
+      The save tool tells the AI what belongs (lasting preferences, decisions, facts and lessons, not passing chatter or secrets). The hosted service doesn't score writes.
+    source: https://github.com/mnemoverse/mcp-memory-server/blob/v0.24.0/src/tools.ts
+
+  emotional:
+    status: none
+    note: >-
+      Nothing records feeling. The "valence" it keeps is how well recalls turned out, from ratings.
+
+  decay:
+    status: none
+    note: >-
+      Nothing fades or is deleted on its own. The code says nothing decays with time, and a low rating only moves a memory down the ranking.
+    source: https://github.com/mnemoverse/mcp-memory-server/blob/v0.24.0/src/tools.ts
+
+  interference:
+    status: partial
+    depth: 1
+    note: >-
+      The hosted service refuses a write only when the exact text is already saved in that domain; near-copies are stored. Replacing an old memory is left to the AI naming it.
+    source: https://github.com/mnemoverse/mcp-memory-server/blob/v0.24.0/src/tools.ts
+
+  retrieval:
+    status: partial
+    depth: 1
+    note: >-
+      Rating a recalled memory as helpful raises its ranking, but the AI has to rate it. Being recalled alone isn't documented to strengthen anything.
+    source: https://github.com/mnemoverse/mcp-memory-server/blob/v0.24.0/src/tools.ts
+
+  association:
+    status: built
+    depth: 3
+    note: >-
+      Concepts saved with memories are linked with weights, and a search can return extra memories through those links. Walking several steps is a separate graph tool, so not 4.
+    source: https://github.com/mnemoverse/mcp-memory-server/blob/v0.24.0/src/tools.ts
+
+  prospective:
+    status: none
+    note: >-
+      Nothing comes back on its own. The AI searches when its rules or you tell it to.
+
+  consolidation:
+    status: none
+    note: >-
+      The engine has a merging stage, but the code says it isn't running on the hosted service.
+    source: https://github.com/mnemoverse/mcp-memory-server/blob/v0.24.0/src/tools.ts
+
+  reconsolidation:
+    status: partial
+    depth: 2
+    note: >-
+      A write can name the memories it corrects; they are marked replaced and kept, and each revision can be read back. Deciding to correct is left to the AI, and rooms can't.
+    source: https://github.com/mnemoverse/mcp-memory-server/blob/v0.24.0/src/tools.ts
+
+  episodic-semantic:
+    status: none
+    note: >-
+      Summary memories merged from many belong to the merging stage that is switched off, so nothing turns moments into general knowledge.
+
+  schema:
+    status: none
+    note: >-
+      No profile of a person or project is kept. Domains such as "user:alice" are only namespaces.
+
+flow:
+  steps:
+    - label: AI saves
+      detail: It calls memory_write with a short statement and concepts.
+    - label: Hosted engine
+      detail: Kept under your account; exact repeats are refused.
+    - label: Search
+      detail: By meaning, from any connected tool, with linked memories.
+    - label: Rate
+      detail: Helpful or wrong changes how it ranks next time.
+  loop:
+    to: 2
+    label: next search
+
+checked: 2026-12-30
+sources:
+  - label: Mnemoverse MCP server on GitHub (v0.24.0)
+    url: https://github.com/mnemoverse/mcp-memory-server/tree/v0.24.0
+  - label: README
+    url: https://github.com/mnemoverse/mcp-memory-server/blob/v0.24.0/README.md
+  - label: Tool code
+    url: https://github.com/mnemoverse/mcp-memory-server/blob/v0.24.0/src/tools.ts
+  - label: Memory rules (setup_memory prompt)
+    url: https://github.com/mnemoverse/mcp-memory-server/blob/v0.24.0/src/prompts.ts
+  - label: Changelog
+    url: https://github.com/mnemoverse/mcp-memory-server/blob/v0.24.0/CHANGELOG.md
+  - label: MCP server docs
+    url: https://mnemoverse.com/docs/api/mcp-server
+  - label: Remote MCP server docs
+    url: https://mnemoverse.com/docs/api/remote-mcp-server
