@@ -122,8 +122,8 @@ mechanisms:
   decay:
     status: none
     note: >-
-      Nothing fades or is deleted on its own. The code says nothing decays with time, and a low rating only moves a memory down the ranking.
-    source: https://github.com/mnemoverse/mcp-memory-server/blob/v0.24.0/src/tools.ts
+      Nothing fades or is deleted on its own. The changelog says nothing time-decays and nothing is auto-deleted; a low rating only moves a memory down the ranking.
+    source: https://github.com/mnemoverse/mcp-memory-server/blob/v0.24.0/CHANGELOG.md
 
   interference:
     status: partial
@@ -154,8 +154,8 @@ mechanisms:
   consolidation:
     status: none
     note: >-
-      The engine has a merging stage, but the code says it isn't running on the hosted service.
-    source: https://github.com/mnemoverse/mcp-memory-server/blob/v0.24.0/src/tools.ts
+      The engine has a merging stage, but the changelog says it is switched off on the hosted service.
+    source: https://github.com/mnemoverse/mcp-memory-server/blob/v0.24.0/CHANGELOG.md
 
   reconsolidation:
     status: partial
